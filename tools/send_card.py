@@ -12,8 +12,10 @@
 import json, sys, os, time, random, traceback
 from datetime import date as _date
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 仓库根(任意克隆位置可用)
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(_SCRIPT_DIR)     # 仓库/技能自带资源根
+CWD = os.getcwd()                        # 用户数据目录(产出/记账/注册表)
+sys.path.insert(0, _SCRIPT_DIR)
 import render_card as rc
 from PIL import Image
 
@@ -23,11 +25,11 @@ X_BODY = 260
 FIT_RIGHT = 1115                      # 正文铺行目标右端
 MAX_LINE = 16                         # 每行字数上限(首行14-16字最佳)
 URL = "https://wj.qq.com/s2/28268428/3awq/"
-STATE = os.path.join(ROOT, "auth_state.json")
+STATE = os.path.join(ROOT, "auth_state.json")     # 登录态跟机器(跨工作区复用)
 PROFILE = os.path.join(ROOT, ".edge-profile")
-OUT = os.path.join(ROOT, "output")
-LOG = os.path.join(ROOT, "cards_log.jsonl")
-USERS = os.path.join(ROOT, "users.json")
+OUT = os.path.join(CWD, "output")                  # 产出跟工作区
+LOG = os.path.join(CWD, "cards_log.jsonl")
+USERS = os.path.join(CWD, "users.json")
 
 SURVEY_DEPTS = ["Production 生产部", "IT 信息技术部", "Purchasing 采购部", "IE 工程部",
                 "Quality 质量部", "Logistics 物流部", "GMO 总经办", "Finance 财务部",

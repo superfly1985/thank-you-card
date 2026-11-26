@@ -5,11 +5,28 @@
 from PIL import Image, ImageDraw, ImageFont
 import random, json, sys, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 仓库根(任意克隆位置可用)
-BASE = os.path.join(ROOT, "assets", "base_card.jpg")
-_SUBSET = os.path.join(ROOT, "fonts", "Yozai-Subset.ttf")
-_FULL = os.path.join(ROOT, "fonts", "Yozai-Regular.ttf")
-FONT_PATH = _SUBSET if os.path.exists(_SUBSET) else _FULL
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(_SCRIPT_DIR)     # 仓库/技能自带资源根
+CWD = os.getcwd()                        # 用户数据目录
+
+
+def _resolve(sub, name):
+    """用户工作区优先, 否则用自带资源"""
+    p = os.path.join(CWD, sub, name)
+    if os.path.exists(p):
+        return p
+    return os.path.join(ROOT, sub, name)
+
+
+BASE = _resolve("assets", "base_card.jpg")
+_FONT_CANDIDATES = [
+    os.path.join(CWD, "fonts", "Yozai-Subset.ttf"),
+    os.path.join(ROOT, "fonts", "Yozai-Subset.ttf"),
+    os.path.join(CWD, "fonts", "Yozai-Regular.ttf"),
+    os.path.join(ROOT, "fonts", "Yozai-Regular.ttf"),
+    r"C:\Windows\Fonts\STXINGKA.TTF",
+]
+FONT_PATH = next((p for p in _FONT_CANDIDATES if os.path.exists(p)), _FONT_CANDIDATES[0])
 
 
 def make_glyph(ch, size, angle, ink):

@@ -6,7 +6,8 @@
 """
 import os, sys, time, json
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(_SCRIPT_DIR)     # 登录态跟机器(跨工作区复用)
 URL = "https://wj.qq.com/s2/28268428/3awq/"
 STATE = os.path.join(ROOT, "auth_state.json")
 PROFILE = os.path.join(ROOT, ".edge-profile")
