@@ -2,8 +2,9 @@
 """send_card.py — 4C 感谢卡一条龙：渲染 → 预填 → 日期控件 → 上传 → DOM核验 → 等提交
 
 用法:
-  python tools/send_card.py <spec.json> [--dry]     # spec 模式（AI/模板）
-  python tools/send_card.py --interactive [--dry]   # 问答模式（无需 AI）
+  python tools/send_card.py <spec.json> [--render-only]  # spec 模式（AI/模板）
+                                                         # --render-only: 只渲染卡面即退出(不开浏览器)
+  python tools/send_card.py --interactive           # 问答模式（无需 AI）
   python tools/send_card.py --register              # 登记发卡人信息到 users.json
 
 首次使用: 先 `python tools/login.py` 扫码登录一次（之后会话自动复用）。
@@ -391,6 +392,9 @@ def main():
     spec = load_spec(args[0])
     check_coverage(spec)
     photo = render(spec)
+    if "--render-only" in argv:
+        print("RENDER_ONLY: 卡图已生成; 确认后去掉 --render-only 真实执行")
+        return
     try:
         run_browser(spec, photo, dry)
     except SystemExit:

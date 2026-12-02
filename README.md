@@ -39,10 +39,11 @@ Agent 可托管整个工作流，人类只在两处出场：**扫码**（login.p
 python tools/setup_env.py              # ① 依赖安装+状态清单（可无人值守）
 python tools/send_card.py --register   # ② 注册：依次输入 姓名 → 职级编号(1员工/2主管/3经理+) → 部门文字
 python tools/login.py                  # ③ 登录：弹出窗口由用户扫码；成功标志 = stdout 出现 LOGGED_IN + STATE_SAVED
-python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由人类在终端问答）
+python tools/send_card.py spec.json --render-only  # ④ 只渲染卡面出图（秒级，不开浏览器）
+python tools/send_card.py spec.json    # ⑤ 真实执行：渲染+预填+上传+核验，等用户点提交
 ```
 
-- **stdout 成功标记**：`LOGGED_IN` / `STATE_SAVED`（登录）；`DRY_DONE`（dry 验证）；`核验报告` 各行 `✓`；`SUBMITTED`（已提交）
+- **stdout 成功标记**：`LOGGED_IN` / `STATE_SAVED`（登录）；`RENDER_ONLY`（仅出图成功）；`核验报告` 各行 `✓`；`SUBMITTED`（已提交）
 - **退出码**：0 成功 / 2 需要登录（重跑 login.py）/ 3 出错（看输出）
 - login.py 的二维码**每 50 秒自动刷新**（输出 `QR_REFRESHED`），10 分钟超时退出码 2，重跑即可
 - 未提交草稿弹的「继续填写/重新填写」对话框由脚本**自动点「重新填写」**，无需干预
@@ -54,8 +55,8 @@ python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由�
 所有需要用户拍板的问题，**一律用 AskUserQuestion 选项卡提问，不要纯文本追问**。标准流程：
 
 1. **选项卡收集**（5 题）：①类别四选一（合规/担当/贡献/关爱）②收卡人部门（给 4 个常用 + Other）③送卡日期（默认今天）④收卡人姓名（必填）⑤具体事件（Other 输入一句大白话）
-2. **代拟文案并出图**：按"首行 14–16 字、尾行自然"规则写三段（事件写事实/作用写结果/认可一句话），写 `spec_收卡人.json` 渲染出图，**把卡图展示给用户过目**，选项卡确认（可改）
-3. **真实执行**：后台运行 `python tools/send_card.py spec_收卡人.json`，读 stdout 核验报告（8 项应全 ✓）
+2. **代拟文案并出图**：按"首行 14–16 字、尾行自然"规则写三段（事件写事实/作用写结果/认可一句话），写 `spec_收卡人.json` 后 `--render-only` 秒级出图（**不开浏览器**），把卡图展示给用户过目，选项卡确认（可改）
+3. **真实执行（只跑一次）**：确认后运行 `python tools/send_card.py spec_收卡人.json`，读 stdout 核验报告（8 项应全 ✓；不符会在提交前拦截报错）
 4. **提交**：提示用户在 Edge 窗口点提交，监听 `SUBMITTED` 标记，用 `output/success_*.png` 截图确认
 
 人类全程只需出场两次：**确认卡** + **点提交**。
