@@ -3,13 +3,19 @@ auth_state.json
 .edge-profile/
 .workbuddy/
 
+# 用户数据(每台机器自己的, 不入库; 模板见 users.template.json)
+users.json
+spec_*.json
+config_*.json
+cards_log.jsonl
+
 # 生成物
 output/
 *.png
 .playwright-cli/
 attach_test.yaml
 __pycache__/
-cards_log.jsonl
+dist/
 
 # 完整版字体体积大不入库(子集字体 Yozai-Subset.ttf 保留入库);
 # 需要重新生成子集时: python tools/make_subset.py --download
@@ -17,3 +23,4 @@ fonts/Yozai-Regular.ttf
 fonts/Xiaolai-Regular.ttf
 fonts/LXGWWenKai-Regular.ttf
 fonts/charset_extra.txt
+assets/ref_card_filled.jpg

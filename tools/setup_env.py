@@ -74,7 +74,10 @@ def main():
             print("  playwright 可正常驱动 Edge ✓")
         except Exception as e:
             print("  Edge 启动失败 ✗:", str(e)[:120])
-            print("  处理: python -m playwright install chromium 后, 把脚本中 channel='msedge' 改为 'chromium'")
+            print("  处理(国内网络先设镜像再装): ")
+            print('    set PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/')
+            print("    python -m playwright install chromium")
+            print("  装好后, 把脚本中 channel='msedge' 改为 'chromium'")
 
     print("== 4/5 联网与账号状态 ==")
     import urllib.request

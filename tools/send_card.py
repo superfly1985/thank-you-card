@@ -84,7 +84,12 @@ def load_spec(path):
     for k in ("to", "category", "behaviour", "impact", "appreciation", "recipient_dept"):
         if k not in spec:
             raise SystemExit("spec 缺少必填字段: " + k)
-    me = load_me() or {"from_name": "", "issuer_dept": "", "issuer_level": ""}
+    me = load_me()
+    if not me or not me.get("from_name"):
+        raise SystemExit(
+            "未登记发卡人(用户数据不入库, 每台机器首次使用必须登记)。\n"
+            "  请先运行: python tools/send_card.py --register"
+        )
     spec.setdefault("date", _date.today().isoformat())
     spec.setdefault("product", "背包")
     spec.setdefault("from_name", me["from_name"])

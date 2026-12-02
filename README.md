@@ -12,9 +12,12 @@
 
 ```bash
 python tools/setup_env.py              # ① 自检并安装依赖（清华源失败自动回退官方）
-python tools/send_card.py --register   # ② 登记发卡人信息（姓名/职级/部门，只需一次）
+python tools/send_card.py --register   # ② 登记发卡人信息（姓名/职级/部门，每台机器只需一次）
 python tools/login.py                  # ③ 弹出窗口扫码登录问卷（只需一次，会话自动复用）
 ```
+
+> **发卡人信息（users.json）不入仓库**，每台机器首次使用必须自己登记一次。
+> 未登记时发卡脚本会直接报错退出，不会冒用别人的名字。
 
 日常用：
 
@@ -41,7 +44,8 @@ python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由�
 - **退出码**：0 成功 / 2 需要登录（重跑 login.py）/ 3 出错（看输出）
 - login.py 的二维码**每 50 秒自动刷新**（输出 `QR_REFRESHED`），10 分钟超时退出码 2，重跑即可
 - 未提交草稿弹的「继续填写/重新填写」对话框由脚本**自动点「重新填写」**，无需干预
-- users.json 也可由 Agent 直接编辑（字段说明见文件内 `_字段`），等价于 --register
+- users.json 不入库；Agent 可让用户 `--register` 或直接把 `users.template.json` 复制为 `users.json` 编辑（字段说明见模板内 `_字段`），等价于 --register
+- spec 模板参考 `spec.example.json`（脱敏示例）；实际发卡用 `spec_收卡人.json`（gitignore，不入库）
 
 ### 每次送卡的交互协议（Agent 必须遵守）
 
@@ -64,7 +68,7 @@ python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由�
 | appreciation | 1 行 |
 | date | YYYY-MM-DD，默认今天 |
 | product | 文创产品，默认 背包 |
-| from_name / issuer_dept / issuer_level | 缺省取 users.json 第一个注册用户 |
+| from_name / issuer_dept / issuer_level | 缺省取本机 users.json 第一个注册用户；**未登记时脚本直接报错** |
 
 ## 常见问题
 
@@ -88,10 +92,11 @@ python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由�
 
 ## 说明（国内访问与隐私）
 
-- `auth_state.json` / `.edge-profile/` / `output/` 均已 gitignore，**不会**上传登录凭据
-- `assets/` 卡面照片仅供公司内部 4C 活动使用，仓库公开无妨
+- **用户数据一律不入仓库**：`users.json`（发卡人注册）、`spec_*.json` / `config_*.json`（发卡记录）、`auth_state.json` / `.edge-profile/` / `output/` / `cards_log.jsonl` 均已 gitignore
+- 新机器 clone 后看到的是空模板 `users.template.json`，按上面「快速上手」登记自己的发卡人信息即可
+- `assets/` 底图仅供公司内部 4C 活动使用，仓库公开无妨
 - **国内克隆加速**（github 直连慢/失败时）：
   ```bash
   git clone https://ghfast.top/https://github.com/superfly1985/thank-you-card.git
   ```
-- 依赖安装默认走清华 PyPI 镜像（国内直连），失败自动回退官方源；字体子集已入库无需额外下载
+- 依赖安装默认走清华 PyPI 镜像（国内直连），失败自动回退官方源；字体子集已入库无需额外下载；若需 `playwright install chromium` 兜底，先设 `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/`
