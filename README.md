@@ -97,7 +97,13 @@ python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由�
 - **用户数据一律不入仓库**：`users.json`（发卡人注册）、`spec_*.json` / `config_*.json`（发卡记录）、`auth_state.json` / `.edge-profile/` / `output/` / `cards_log.jsonl` 均已 gitignore
 - 新机器 clone 后看到的是空模板 `users.template.json`，按上面「快速上手」登记自己的发卡人信息即可
 - `assets/` 底图仅供公司内部 4C 活动使用，仓库公开无妨
-- **国内克隆加速**（github 直连慢/失败时）：
+- **国内克隆（推荐，Gitee 直连快）**：
+  ```bash
+  git clone https://gitee.com/superfly01/thank-you-card.git
+  # 配了 SSH 公钥的也可以:
+  git clone git@gitee.com:superfly01/thank-you-card.git
+  ```
+- GitHub 备用（直连慢/失败时走镜像）：
   ```bash
   git clone https://ghfast.top/https://github.com/superfly1985/thank-you-card.git
   ```
