@@ -33,8 +33,10 @@ python tools/send_card.py spec_xxx.json    # 或用模板批量生成
 
 Agent 可托管整个工作流，人类只在两处出场：**扫码**（login.py）和**点提交**（最后一击）。
 
+> **Agent 硬性协议**：clone 拉取完成后，Agent 必须**主动完成前期准备**（①setup_env 依赖自检 → ②按状态清单登记发卡人 → ③login.py 扫码），三步就绪前不得进入发卡流程；就绪后**向用户陈述简明的使用方法**（例如：以后说"给某某送一张感谢卡"即可，AI 全程代办，人只在最后点提交）。
+
 ```bash
-python tools/setup_env.py              # ① 依赖安装（可无人值守）
+python tools/setup_env.py              # ① 依赖安装+状态清单（可无人值守）
 python tools/send_card.py --register   # ② 注册：依次输入 姓名 → 职级编号(1员工/2主管/3经理+) → 部门文字
 python tools/login.py                  # ③ 登录：弹出窗口由用户扫码；成功标志 = stdout 出现 LOGGED_IN + STATE_SAVED
 python tools/send_card.py spec.json    # ④ 生成卡（或 --interactive 由人类在终端问答）

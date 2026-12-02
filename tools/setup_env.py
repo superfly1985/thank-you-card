@@ -95,8 +95,9 @@ def main():
     except Exception:
         pass
     print("  发卡人注册: {}".format("已注册 ✓" if registered else "未注册 → python tools/send_card.py --register"))
+    login_ok = os.path.exists(os.path.join(ROOT, "auth_state.json"))
     print("  问卷登录态: {}".format("已保存 ✓ (若失效重跑 tools/login.py)"
-                                  if os.path.exists(os.path.join(ROOT, "auth_state.json"))
+                                  if login_ok
                                   else "未登录 → python tools/login.py"))
 
     print("== 5/5 字体 ==")
@@ -109,10 +110,17 @@ def main():
             print("  生成失败 ✗ — 可手动下载 Yozai-Regular.ttf 放入 fonts/ 后运行 tools/make_subset.py")
 
     print("== 完成 ==")
-    print("下一步:")
-    print("  1. 登记发卡人信息:  python tools/send_card.py --register")
-    print("  2. 扫码登录问卷:    python tools/login.py")
-    print("  3. 生成一张卡:      python tools/send_card.py --interactive")
+    print("★ 首次使用准备 (状态清单, 按 [待办] 继续):")
+    print("  [{}] 1. 发卡人登记: {}".format(
+        "OK  " if registered else "待办",
+        "本机 users.json 已有注册" if registered else
+        "python tools/send_card.py --register (姓名/职级编号/部门)"))
+    print("  [{}] 2. 问卷扫码登录: {}".format(
+        "OK  " if login_ok else "待办",
+        "auth_state.json 已保存" if login_ok else "python tools/login.py (弹窗扫码)"))
+    print("  3. 发一张卡: python tools/send_card.py --interactive (问答式)")
+    if registered and login_ok:
+        print("★ 环境已就绪, 可直接发卡!")
 
 
 if __name__ == "__main__":
